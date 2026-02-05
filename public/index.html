@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketplace</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <div class="header-row">
+      <h1>📦 Marketplace</h1>
+      <nav class="top-nav">
+        <a id="nav-signin" href="/signin.html">Sign in</a>
+        <a id="nav-signout" href="#" style="display:none;">Sign out</a>
+        <a id="nav-checkout" href="/checkout.html">Checkout</a>
+      </nav>
+    </div>
+    <p>Upload items for sale or add items to your cart</p>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- Upload Section -->
+      <section id="upload-section" class="panel">
+        <h2>Sell an Item</h2>
+        <form id="uploadForm">
+          <div class="form-group">
+            <input type="text" name="title" placeholder="Item Title" required>
+          </div>
+          <div class="form-group">
+            <textarea name="description" placeholder="Description" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <input type="number" name="price" placeholder="Price ($)" step="0.01" min="0" required>
+          </div>
+          <div class="form-group">
+            <input type="file" name="image" accept="image/*">
+          </div>
+          <button type="submit">Add Item for Sale</button>
+        </form>
+      </section>
+
+      <!-- Items Section -->
+      <section id="items-section" class="panel">
+        <h2>Available Items</h2>
+        <div id="itemsList" class="items-grid"></div>
+      </section>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <aside id="cart-section" class="panel cart-panel">
+      <h2>🛒 Cart</h2>
+      <div id="cartList" class="cart-items"></div>
+      <div class="cart-total">
+        <p><strong>Total:</strong> $<span id="cartTotal">0.00</span></p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

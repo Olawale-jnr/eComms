@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Checkout - Marketplace</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="panel checkout-panel">
+      <h2>Checkout</h2>
+      <div id="checkoutItems"></div>
+      <p><strong>Total:</strong> $<span id="checkoutTotal">0.00</span></p>
+      <button id="purchaseBtn">Purchase</button>
+    </main>
+    <script>
+      async function fetchJSON(path, opts){
+        const r = await fetch(path, opts);
+        if (!r.ok) throw r;
+        return r.json();
+      }
+      async function load() {
+        try {
+          const cart = await fetchJSON('/api/cart');
+          const container = document.getElementById('checkoutItems');
+          container.innerHTML = '';
+          let total = 0;
+          cart.forEach(it => {
+            const el = document.createElement('div');
+            el.textContent = `${it.title} x ${it.quantity} — $${(it.price*it.quantity).toFixed(2)}`;
+            container.appendChild(el);
+            total += it.price*it.quantity;
+          });
+          document.getElementById('checkoutTotal').textContent = total.toFixed(2);
+        } catch (err) {
+          // If unauthenticated or other, redirect to signin
+          window.location = '/signin.html?next=/checkout.html';
+        }
+      }
+      document.getElementById('purchaseBtn').addEventListener('click', async () => {
+        try {
+          const res = await fetch('/api/checkout', { method: 'POST' });
+          if (!res.ok) {
+            if (res.status === 401) return window.location = '/signin.html?next=/checkout.html';
+            throw new Error('Checkout failed');
+          }
+          const data = await res.json();
+          alert('Order placed: ' + data.orderId);
+          window.location = '/';
+        } catch (err) {
+          alert('Error during checkout');
+        }
+      });
+      load();
+    </script>
+  </body>
+</html>
